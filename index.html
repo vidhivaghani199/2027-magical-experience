@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101329">
+  <meta name="description" content="An interactive journey into 2027. Choose your energy, enjoy a surprise, and make a wish.">
+  <title>The 2027 Experience</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="effects" aria-hidden="true"></canvas>
+
+  <main class="app">
+
+    <!-- PAGE 1: WELCOME -->
+    <section class="screen active" id="welcome">
+      <div class="welcome-decoration">✦ &nbsp; ✧ &nbsp; ✦</div>
+      <p class="eyebrow">A SPECIAL INVITATION</p>
+      <p class="small-heading">YOUR NEXT CHAPTER BEGINS</p>
+      <h1 class="welcome-title">Beyond<br>the Countdown</h1>
+      <p class="intro-text">
+        A new year. A thousand possibilities.<br>
+        And a little surprise waiting for you.
+      </p>
+      <div class="gold-line"></div>
+      <button class="main-button" id="enterButton">
+        ENTER THE EXPERIENCE <span>✧</span>
+      </button>
+      <p class="bottom-note">A LITTLE SOMETHING FOR YOUR 2027</p>
+    </section>
+
+    <!-- PAGE 2: CHOOSE YOUR WORLD -->
+    <section class="screen" id="selection">
+      <p class="eyebrow">YOUR STORY STARTS HERE</p>
+      <h2>Choose Your<br><span>2027 Energy</span></h2>
+      <p class="intro-text">Which path are you taking into the new year?</p>
+
+      <div class="choice-grid">
+        <button class="choice-card courage" data-choice="courage">
+          <span class="choice-symbol">♜</span>
+          <strong>COURAGE</strong>
+          <small>Be fearless. Be bold.</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="choice-card discovery" data-choice="discovery">
+          <span class="choice-symbol">✧</span>
+          <strong>DISCOVERY</strong>
+          <small>Explore the unknown.</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="choice-card freedom" data-choice="freedom">
+          <span class="choice-symbol">♧</span>
+          <strong>FREEDOM</strong>
+          <small>Live your own story.</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="choice-card creation" data-choice="creation">
+          <span class="choice-symbol">✿</span>
+          <strong>CREATION</strong>
+          <small>Make something magical.</small>
+          <span class="card-arrow">↗</span>
+        </button>
+      </div>
+      <p class="bottom-note">CHOOSE YOUR OWN LITTLE UNIVERSE</p>
+    </section>
+
+    <!-- PAGE 3: PERSONAL FUNNY SURPRISE -->
+    <section class="screen" id="funny">
+      <p class="eyebrow" id="funnyEyebrow">YOUR 2027 REPORT</p>
+      <div class="funny-symbol" id="funnySymbol">✦</div>
+      <h2 id="funnyTitle">BRAVERY LEVEL: UNLOCKED!</h2>
+      <p class="intro-text" id="funnyIntro"></p>
+
+      <div class="funny-list" id="funnyList"></div>
+
+      <h3 class="funny-punchline" id="funnyPunchline"></h3>
+
+      <button class="main-button" id="wishButton">
+        ENOUGH LAUGHING. MAKE A WISH ✨
+      </button>
+    </section>
+
+    <!-- PAGE 4: MAGICAL FINALE -->
+    <section class="screen finale" id="finale">
+      <div class="finale-stars">✧ &nbsp; ✦ &nbsp; ✧</div>
+      <p class="eyebrow">A LITTLE MAGIC FOR YOU</p>
+      <h1 class="final-title">2027</h1>
+      <h2>May 2027 Be Your Magic.</h2>
+
+      <div class="final-message">
+        May this year bring you unexpected happiness,
+        beautiful beginnings and moments worth remembering.
+        <br><br>
+        May your worries become lighter, your dreams
+        come closer, and life surprise you in the most
+        wonderful ways.
+      </div>
+
+      <div class="wish-divider">✦ &nbsp; ✧ &nbsp; ✦</div>
+      <p class="final-blessing">
+        365 new chances.<br>
+        One beautiful new beginning.
+      </p>
+      <h3 class="happy-new-year">HAPPY NEW YEAR!</h3>
+      <p class="final-year">WELCOME TO 2027 ♡</p>
+
+      <button class="main-button" id="restartButton">
+        EXPERIENCE AGAIN ↻
+      </button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
