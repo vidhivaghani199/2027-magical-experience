@@ -1,246 +1,336 @@
+// PAGE NAVIGATION
 
 const screens = document.querySelectorAll(".screen");
 
-function showScreen(id) {
-  screens.forEach(screen => screen.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-document.getElementById("enterButton").addEventListener("click", () => {
-  showScreen("selection");
-});
-
-// Different funny surprises for each choice
-const experiences = {
-  courage: {
-    eyebrow: "YOUR COURAGE REPORT",
-    symbol: "♜",
-    title: "BRAVERY LEVEL: UNLOCKED!",
-    intro: "Congratulations! You're entering 2027 with courage.",
-    points: [
-      "Fear: still present.",
-      "Confidence: loading...",
-      "Overthinking: unfortunately premium.",
-      "Giving up: not included in this package."
-    ],
-    punchline: "GO FACE 2027. IT HAS NO IDEA WHO'S COMING."
-  },
-
-  discovery: {
-    eyebrow: "YOUR EXPLORATION REPORT",
-    symbol: "✧",
-    title: "NEW DISCOVERIES AWAIT!",
-    intro: "Your 2027 exploration package includes:",
-    points: [
-      "365 days of unexpected plot twists.",
-      "New places and new faces.",
-      "Finding things you weren't even looking for.",
-      "Occasionally forgetting why you entered a room."
-    ],
-    punchline: "EXPLORATION MODE: ON. MAP: MISSING."
-  },
-
-  freedom: {
-    eyebrow: "YOUR FREEDOM REPORT",
-    symbol: "♧",
-    title: "FREEDOM ACTIVATED!",
-    intro: "This year, you're free to:",
-    points: [
-      "Follow your dreams.",
-      "Ignore unnecessary drama.",
-      "Make your own decisions.",
-      "Still answer: What are you doing with your life?"
-    ],
-    punchline: "FREE SPIRIT. FULL RESPONSIBILITIES."
-  },
-
-  creation: {
-    eyebrow: "YOUR CREATIVE REPORT",
-    symbol: "✿",
-    title: "CREATIVE MODE: ON!",
-    intro: "Your 2027 creative package includes:",
-    points: [
-      "1,000 new ideas.",
-      "Unlimited imagination.",
-      "999 unfinished projects.",
-      "Motivation arriving whenever it feels like it."
-    ],
-    punchline: "IDEAS: FULL. EXECUTION: UNDER MAINTENANCE."
-  }
-};
-
-document.querySelectorAll(".choice-card").forEach(button => {
-  button.addEventListener("click", () => {
-    const choice = button.dataset.choice;
-    const experience = experiences[choice];
-
-    document.getElementById("funnyEyebrow").textContent =
-      experience.eyebrow;
-
-    document.getElementById("funnySymbol").textContent =
-      experience.symbol;
-
-    document.getElementById("funnyTitle").textContent =
-      experience.title;
-
-    document.getElementById("funnyIntro").textContent =
-      experience.intro;
-
-    document.getElementById("funnyPunchline").textContent =
-      experience.punchline;
-
-    const list = document.getElementById("funnyList");
-    list.innerHTML = "";
-
-    experience.points.forEach(point => {
-      const item = document.createElement("p");
-      item.textContent = point;
-      list.appendChild(item);
+function showScreen(screenId) {
+    screens.forEach(screen => {
+        screen.classList.remove("active");
     });
 
-    showScreen("funny");
-  });
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// WELCOME BUTTON
+
+document.getElementById("startButton").addEventListener("click", () => {
+    showScreen("selection");
 });
 
-// Move from funny page to magical finale
-document.getElementById("wishButton").addEventListener("click", () => {
-  showScreen("finale");
-  startFireworks();
+
+// FOUR PERSONALITY EXPERIENCES
+
+const experiences = {
+
+    courage: {
+        icon: "🏔️",
+        title: "The Fearless One!",
+        subtitle: "Courage mode: ACTIVATED",
+        message: `
+            <p>Bravery level: Unlocked.</p>
+            <p>Confidence: Loading...</p>
+            <p>Fear: Still sending notifications.</p>
+            <p>Overthinking: Premium subscription active.</p>
+            <p>But hey, you're going to do it anyway!</p>
+        `,
+        punchline: "Go face 2027. It has no idea who's coming."
+    },
+
+    discovery: {
+        icon: "🔭",
+        title: "The Explorer!",
+        subtitle: "Adventure mode: ACTIVATED",
+        message: `
+            <p>365 days of new possibilities.</p>
+            <p>New places, new faces and new stories.</p>
+            <p>Chance of getting lost: Extremely high.</p>
+            <p>Chance of forgetting why you entered a room: Also high.</p>
+            <p>Curiosity: Absolutely unlimited.</p>
+        `,
+        punchline: "Exploration mode: ON. Map: Missing."
+    },
+
+    freedom: {
+        icon: "🕊️",
+        title: "The Free Spirit!",
+        subtitle: "Freedom mode: ACTIVATED",
+        message: `
+            <p>Following dreams: YES.</p>
+            <p>Ignoring unnecessary drama: YES.</p>
+            <p>Making spontaneous decisions: DEFINITELY.</p>
+            <p>Explaining your life choices to relatives: Unfortunately, YES.</p>
+            <p>Your own path, your own rules!</p>
+        `,
+        punchline: "Free spirit. Full responsibilities."
+    },
+
+    creation: {
+        icon: "🎨",
+        title: "The Creative Genius!",
+        subtitle: "Imagination mode: ACTIVATED",
+        message: `
+            <p>New ideas: 1,000.</p>
+            <p>Imagination: Unlimited.</p>
+            <p>Unfinished projects: 999.</p>
+            <p>Motivation: Arriving whenever it feels like it.</p>
+            <p>But the next big idea might be THE one!</p>
+        `,
+        punchline: "Ideas: Full. Execution: Under maintenance."
+    }
+
+};
+
+
+// CHOICE BUTTONS
+
+let selectedChoice = "";
+
+document.querySelectorAll(".choice-card").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedChoice = button.dataset.choice;
+
+        const experience = experiences[selectedChoice];
+
+        document.getElementById("surpriseIcon").textContent =
+            experience.icon;
+
+        document.getElementById("funnyTitle").textContent =
+            experience.title;
+
+        document.getElementById("funnySubtitle").textContent =
+            experience.subtitle;
+
+        document.getElementById("funnyMessage").innerHTML =
+            experience.message;
+
+        document.getElementById("funnyPunchline").textContent =
+            experience.punchline;
+
+        showScreen("funny");
+
+    });
+
 });
 
-// Start again
+
+// CONTINUE TO THE FINALE
+
+document.getElementById("continueButton").addEventListener("click", () => {
+
+    showScreen("finale");
+
+    launchFireworks();
+
+});
+
+
+// EXPERIENCE AGAIN
+
 document.getElementById("restartButton").addEventListener("click", () => {
-  stopFireworks();
-  showScreen("welcome");
+
+    selectedChoice = "";
+
+    stopFireworks();
+
+    showScreen("welcome");
+
 });
 
-// ----------------------------------
-// FIREWORKS AND FLOATING PARTICLES
-// ----------------------------------
 
-const canvas = document.getElementById("effects");
+// FLOATING SPARKLES
+
+const sparkleContainer = document.getElementById("sparkles");
+
+const sparkleSymbols = ["✧", "✦", "·", "✧", "⋆"];
+
+for (let i = 0; i < 35; i++) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "sparkle";
+
+    sparkle.textContent =
+        sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+
+    sparkle.style.left = Math.random() * 100 + "%";
+
+    sparkle.style.top = Math.random() * 100 + "%";
+
+    sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
+
+    sparkle.style.animationDuration = (4 + Math.random() * 7) + "s";
+
+    sparkle.style.animationDelay = (Math.random() * 6) + "s";
+
+    sparkleContainer.appendChild(sparkle);
+
+}
+
+
+// FIREWORKS ANIMATION
+
+const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
-let width = 0;
-let height = 0;
-let fireworks = [];
 let particles = [];
-let animationFrame = null;
-let fireworkTimer = null;
+let fireworksActive = false;
+let animationFrame;
+let launchInterval;
+
+const fireworkColors = [
+    "#ffd98b",
+    "#ff9ed6",
+    "#ffffff",
+    "#d8b4ff",
+    "#ffb6a3"
+];
 
 function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  width = window.innerWidth;
-  height = window.innerHeight;
-
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 }
 
-window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-class Particle {
-  constructor(x, y, color, speed, angle, size = 2) {
-    this.x = x;
-    this.y = y;
-    this.color = color;
-    this.speed = speed;
-    this.angle = angle;
-    this.size = size;
-    this.alpha = 1;
-    this.decay = 0.012 + Math.random() * 0.012;
-    this.gravity = 0.035 + Math.random() * 0.025;
-  }
+window.addEventListener("resize", resizeCanvas);
 
-  update() {
-    this.x += Math.cos(this.angle) * this.speed;
-    this.y += Math.sin(this.angle) * this.speed;
-    this.speed *= 0.985;
-    this.y += this.gravity;
-    this.alpha -= this.decay;
-  }
 
-  draw() {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, this.alpha);
-    ctx.fillStyle = this.color;
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = this.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
+function createFirework(x, y) {
+
+    const color = fireworkColors[
+        Math.floor(Math.random() * fireworkColors.length)
+    ];
+
+    const count = 65;
+
+    for (let i = 0; i < count; i++) {
+
+        const angle = (Math.PI * 2 * i) / count;
+
+        const speed = 1.5 + Math.random() * 4;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            alpha: 1,
+
+            radius: 1 + Math.random() * 2,
+
+            color: color
+
+        });
+
+    }
+
 }
 
-function launchFirework() {
-  const x = width * (0.15 + Math.random() * 0.7);
-  const y = height * (0.12 + Math.random() * 0.45);
-
-  const colors = [
-    "#f5d18d",
-    "#e8a6d8",
-    "#a9b9ff",
-    "#ffffff",
-    "#c9a6ff"
-  ];
-
-  const color = colors[Math.floor(Math.random() * colors.length)];
-
-  for (let i = 0; i < 65; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 1.5 + Math.random() * 4;
-
-    particles.push(
-      new Particle(x, y, color, speed, angle, 1 + Math.random() * 1.5)
-    );
-  }
-}
 
 function animateFireworks() {
-  ctx.clearRect(0, 0, width, height);
 
-  particles.forEach(particle => {
-    particle.update();
-    particle.draw();
-  });
+    if (!fireworksActive) return;
 
-  particles = particles.filter(particle => particle.alpha > 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  animationFrame = requestAnimationFrame(animateFireworks);
+    particles.forEach((particle, index) => {
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += 0.018;
+
+        particle.vx *= 0.99;
+        particle.vy *= 0.99;
+
+        particle.alpha -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, particle.alpha);
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = particle.color;
+
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = particle.color;
+
+        ctx.fill();
+
+        if (particle.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    animationFrame = requestAnimationFrame(animateFireworks);
+
 }
 
-function startFireworks() {
-  stopFireworks();
 
-  particles = [];
-  animateFireworks();
+function launchFireworks() {
 
-  // Initial burst
-  for (let i = 0; i < 5; i++) {
-    setTimeout(launchFirework, i * 350);
-  }
+    stopFireworks();
 
-  // More fireworks throughout the finale
-  fireworkTimer = setInterval(() => {
-    launchFirework();
-  }, 900);
+    fireworksActive = true;
+
+    animateFireworks();
+
+    createFirework(
+        canvas.width * 0.25,
+        canvas.height * 0.35
+    );
+
+    createFirework(
+        canvas.width * 0.75,
+        canvas.height * 0.28
+    );
+
+    launchInterval = setInterval(() => {
+
+        if (!fireworksActive) return;
+
+        const x = canvas.width * (0.15 + Math.random() * 0.7);
+
+        const y = canvas.height * (0.12 + Math.random() * 0.45);
+
+        createFirework(x, y);
+
+    }, 1200);
+
 }
+
 
 function stopFireworks() {
-  if (fireworkTimer) {
-    clearInterval(fireworkTimer);
-    fireworkTimer = null;
-  }
 
-  if (animationFrame) {
+    fireworksActive = false;
+
+    clearInterval(launchInterval);
+
     cancelAnimationFrame(animationFrame);
-    animationFrame = null;
-  }
 
-  particles = [];
-  ctx.clearRect(0, 0, width, height);
+    particles = [];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
 }
